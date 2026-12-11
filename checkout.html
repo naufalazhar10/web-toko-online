@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Nins'Kitchen</title>
+  <meta name="description" content="Isi data pengiriman dan kirim pesanan Nins'Kitchen lewat WhatsApp. Ongkir dan jadwal dikonfirmasi langsung oleh mamah.">
+  <meta name="theme-color" content="#FAF6F0">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-hero">
+        <span class="eyebrow">Checkout</span>
+        <h1>Kirim pesananmu ke mamah.</h1>
+        <p>Isi data pengiriman di bawah. Setelah itu pesanan diteruskan ke WhatsApp untuk konfirmasi jadwal, ongkir, dan pembayaran.</p>
+      </header>
+
+      <div class="catalog-notice" data-closed-notice hidden>
+        <div class="notice" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
+          <div>
+            <strong data-closed-title>Toko sedang tidak menerima pesanan</strong>
+            <span data-closed-message>Mamah sedang istirahat berjualan. Kamu masih bisa menyiapkan pesanan dan mengirimnya nanti.</span>
+          </div>
+        </div>
+      </div>
+
+      <div data-checkout-empty hidden>
+        <div class="empty">
+          <span class="empty__art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.2l2.2 11.1a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+          </span>
+          <h2>Belum ada yang bisa di-checkout</h2>
+          <p>Keranjangmu masih kosong. Pilih kue dulu, lalu kembali ke sini untuk mengisi data pengiriman.</p>
+          <div class="empty__actions">
+            <a class="btn btn--primary" href="katalog.html">Lihat katalog</a>
+            <a class="btn btn--ghost" href="keranjang.html">Buka keranjang</a>
+          </div>
+        </div>
+      </div>
+
+      <div data-checkout-main hidden>
+        <form class="checkout-layout" data-checkout-form novalidate>
+          <div class="form-card">
+            <section class="form-block" aria-labelledby="form-data-title">
+              <div class="form-block__head">
+                <span>01</span>
+                <h2 id="form-data-title">Data penerima</h2>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="order-name">Nama lengkap</label>
+                  <input id="order-name" name="nama" type="text" autocomplete="name" placeholder="Nama penerima" aria-describedby="error-order-name">
+                  <p class="field__error" id="error-order-name" data-error-for="order-name" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="order-wa">Nomor WhatsApp</label>
+                  <input id="order-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" aria-describedby="hint-order-wa error-order-wa">
+                  <p class="field__hint" id="hint-order-wa">Nomor yang bisa dihubungi mamah.</p>
+                  <p class="field__error" id="error-order-wa" data-error-for="order-wa" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="order-address">Alamat lengkap</label>
+                <textarea id="order-address" name="alamat" autocomplete="street-address" rows="3" placeholder="Jalan, nomor rumah, patokan, kelurahan, kota" aria-describedby="hint-order-address error-order-address"></textarea>
+                <p class="field__hint" id="hint-order-address">Sertakan patokan alamat supaya kurir tidak tersesat. Ongkir dihitung dari alamat ini.</p>
+                <p class="field__error" id="error-order-address" data-error-for="order-address" hidden></p>
+              </div>
+            </section>
+
+            <section class="form-block" aria-labelledby="form-schedule-title">
+              <div class="form-block__head">
+                <span>02</span>
+                <h2 id="form-schedule-title">Jadwal pengiriman</h2>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="order-date">Tanggal pengiriman</label>
+                  <input id="order-date" name="tanggal" type="date" aria-describedby="hint-order-date error-order-date">
+                  <p class="field__hint" id="hint-order-date" data-date-hint>Paling cepat dua hari dari sekarang.</p>
+                  <p class="field__error" id="error-order-date" data-error-for="order-date" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="order-time">Waktu pengiriman</label>
+                  <select id="order-time" name="waktu" aria-describedby="error-order-time">
+                    <option value="">Pilih waktu</option>
+                    <option value="Pagi (08.00–11.00)">Pagi (08.00–11.00)</option>
+                    <option value="Siang (11.00–14.00)">Siang (11.00–14.00)</option>
+                    <option value="Sore (14.00–17.00)">Sore (14.00–17.00)</option>
+                    <option value="Malam (17.00–20.00)">Malam (17.00–20.00)</option>
+                  </select>
+                  <p class="field__error" id="error-order-time" data-error-for="order-time" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="order-note">Catatan <span class="optional">(opsional)</span></label>
+                <textarea id="order-note" name="catatan" rows="3" placeholder="Contoh: potong 12 bagian, tanpa kacang, kartu ucapan untuk Ibu Sari"></textarea>
+              </div>
+            </section>
+
+            <section class="form-block" aria-labelledby="form-delivery-title">
+              <div class="form-block__head">
+                <span>03</span>
+                <h2 id="form-delivery-title">Pengiriman &amp; pembayaran</h2>
+              </div>
+              <div class="delivery-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h10.5v9H3zM13.5 10H18l3 3v2.5h-7.5z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+                <div>
+                  <strong>Kurir online</strong>
+                  <p>Pesanan diantar lewat GoSend, GrabExpress, atau kurir langganan. Ongkir dihitung dari alamat dan dikonfirmasi mamah via WhatsApp. Pembayaran lewat transfer bank atau e-wallet, juga dikonfirmasi lewat WhatsApp sebelum pesanan dibuat.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="summary" aria-label="Ringkasan pesanan">
+            <div class="summary__head">
+              <h2>Ringkasan pesanan</h2>
+              <span class="summary__count" data-summary-count>0 item</span>
+            </div>
+            <div class="summary__items" data-summary-items></div>
+            <div class="summary__rows">
+              <div class="summary__row">
+                <span>Subtotal</span>
+                <strong data-summary-subtotal>Rp 0</strong>
+              </div>
+              <div class="summary__row" data-summary-discount-row hidden>
+                <span>Diskon voucher</span>
+                <strong data-summary-discount>−Rp 0</strong>
+              </div>
+              <div class="summary__row">
+                <span>Ongkir</span>
+                <strong>Dikonfirmasi via WhatsApp</strong>
+              </div>
+              <div class="summary__row summary__row--total">
+                <span>Total</span>
+                <span class="summary__total" data-summary-total>Rp 0</span>
+              </div>
+            </div>
+
+            <div class="voucher">
+              <div data-voucher-form>
+                <label class="voucher__label" for="voucher-code">Punya kode voucher?</label>
+                <div class="voucher__row">
+                  <input id="voucher-code" type="text" placeholder="Contoh: NINS10" autocomplete="off" aria-describedby="voucher-error">
+                  <button class="btn btn--ghost" type="button" data-voucher-apply>Pakai</button>
+                </div>
+                <p class="voucher__error" id="voucher-error" data-voucher-error hidden></p>
+              </div>
+              <div class="voucher__applied" data-voucher-applied hidden>
+                <div>
+                  <span class="voucher__applied-code" data-voucher-code>NINS10</span>
+                  <span class="voucher__applied-note" data-voucher-note>Voucher berhasil dipakai.</span>
+                  <button class="voucher__remove" type="button" data-voucher-remove>Lepas voucher</button>
+                </div>
+                <span class="voucher__applied-discount" data-voucher-discount></span>
+              </div>
+            </div>
+
+            <div class="catalog-notice" data-stock-warning hidden>
+              <div class="notice notice--soft" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
+                <div>
+                  <strong>Stok berubah</strong>
+                  <span data-stock-warning-text></span>
+                  <a href="keranjang.html">Sesuaikan di keranjang</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary__actions">
+              <button class="btn btn--primary btn--wide checkout-submit" type="submit" data-checkout-submit>Kirim pesanan via WhatsApp</button>
+            </div>
+            <p class="checkout-fineprint">Pesanan belum final sampai mamah mengonfirmasi via WhatsApp. Tidak ada pembayaran di halaman ini.</p>
+          </aside>
+        </form>
+      </div>
+
+      <section class="success" data-checkout-success hidden tabindex="-1" aria-labelledby="success-title">
+        <span class="success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+        </span>
+        <h2 id="success-title">Pesanan sudah disiapkan</h2>
+        <p class="success__lede">Terima kasih, <strong data-success-name></strong>. Tab WhatsApp sudah terbuka dengan rangkuman pesananmu. Tekan kirim di sana, lalu tunggu balasan mamah soal jadwal, ongkir, dan pembayaran.</p>
+        <div class="success__recap">
+          <div class="success__recap-title">
+            <span>Rincian pesanan</span>
+            <span data-success-date></span>
+          </div>
+          <div data-success-items></div>
+          <div class="success__meta">
+            <span>Total (belum ongkir)</span>
+            <strong data-success-total>Rp 0</strong>
+          </div>
+        </div>
+        <div class="success__actions">
+          <button class="btn btn--primary" type="button" data-success-resend>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Kirim ulang via WhatsApp
+          </button>
+          <button class="btn btn--ghost" type="button" data-success-clear>Kosongkan keranjang</button>
+        </div>
+        <p class="success__note">Keranjangmu masih tersimpan supaya bisa dikirim ulang. Tidak ada pembayaran yang terjadi di halaman ini.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="container"><p class="notice">Aktifkan JavaScript untuk mengisi checkout dan mengirim pesanan via WhatsApp.</p></div>
+  </noscript>
+</body>
+</html>

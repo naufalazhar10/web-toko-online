@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" role="img" aria-label="Nins'Kitchen">
+  <rect x="2" y="6" width="44" height="44" rx="11" fill="#6B4F3A"/>
+  <rect x="5.5" y="9.5" width="37" height="37" rx="8" fill="none" stroke="#FAF6F0" stroke-opacity=".28"/>
+  <text x="23" y="39" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="600" fill="#FAF6F0" text-anchor="middle">N</text>
+  <circle cx="37" cy="38" r="2.4" fill="#B08968"/>
+  <text x="58" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" letter-spacing="-0.4" fill="#2E2622">Nins'Kitchen</text>
+</svg>

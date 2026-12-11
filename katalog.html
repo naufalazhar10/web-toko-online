@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog — Nins'Kitchen</title>
+  <meta name="description" content="Lihat kue basah, kue kering, makanan, dan paket hampers Nins'Kitchen. Cek stok dan pesan langsung dari dapur mamah.">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta property="og:title" content="Katalog Nins'Kitchen">
+  <meta property="og:description" content="Kue basah, kue kering, makanan, dan paket hampers buatan rumah.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="katalog">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-hero">
+        <span class="eyebrow">Katalog</span>
+        <h1>Pilih kue untuk mejamu hari ini.</h1>
+        <p>Semua dibuat setelah pesanan masuk. Stok di bawah mengikuti jadwal mamah — kalau ada yang habis, coba lagi di batch berikutnya.</p>
+      </header>
+
+      <div class="catalog-notice" data-closed-notice hidden>
+        <div class="notice" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
+          <div>
+            <strong data-closed-title>Toko sedang tidak menerima pesanan</strong>
+            <span data-closed-message>Mamah sedang istirahat berjualan. Katalog tetap bisa dijelajahi, ya.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="catalog-search">
+          <span class="catalog-search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></svg>
+          </span>
+          <label class="sr-only" for="catalog-search">Cari kue atau makanan</label>
+          <input id="catalog-search" type="search" placeholder="Cari bolu, nastar, risoles…" autocomplete="off" data-catalog-search>
+          <button class="catalog-search__clear" type="button" aria-label="Hapus pencarian" data-catalog-clear hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="pills" role="group" aria-label="Filter kategori">
+          <button class="pill is-active" type="button" data-cat-filter="all" aria-pressed="true">Semua</button>
+          <button class="pill" type="button" data-cat-filter="kue-basah" aria-pressed="false">Kue Basah</button>
+          <button class="pill" type="button" data-cat-filter="kue-kering" aria-pressed="false">Kue Kering</button>
+          <button class="pill" type="button" data-cat-filter="makanan" aria-pressed="false">Makanan</button>
+          <button class="pill" type="button" data-cat-filter="paket" aria-pressed="false">Paket &amp; Hampers</button>
+          <button class="pill pill--ramadan" type="button" data-cat-filter="ramadan" aria-pressed="false" data-ramadan-pill hidden>Ramadan</button>
+        </div>
+      </div>
+
+      <p class="catalog-count" data-catalog-count aria-live="polite">Memuat pilihan…</p>
+      <div class="grid grid--products" data-catalog-grid></div>
+
+      <div class="empty" data-catalog-empty hidden>
+        <span class="empty__art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></svg>
+        </span>
+        <h2>Belum ketemu, ya?</h2>
+        <p data-empty-msg>Coba kata lain, atau lihat semua pilihan yang tersedia.</p>
+        <div class="empty__actions">
+          <button class="btn btn--ghost" type="button" data-empty-reset>Tampilkan semua</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="container"><p class="notice">Aktifkan JavaScript supaya katalog dan keranjang bisa berjalan.</p></div>
+  </noscript>
+</body>
+</html>
